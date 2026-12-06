@@ -1,0 +1,31 @@
+# Render Blueprint tham khảo cho CEMIS Backend (Docker Web Service)
+# Lưu ý: KHÔNG ghi giá trị bí mật vào file này; nhập trực tiếp trên Render Dashboard.
+services:
+  - type: web
+    name: cemis-api
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: ASPNETCORE_ENVIRONMENT
+        value: Production
+      - key: ConnectionStrings__DefaultConnection
+        sync: false
+      - key: Jwt__Key
+        sync: false
+      - key: Jwt__Issuer
+        value: CEMIS_Server
+      - key: Jwt__Audience
+        value: CEMIS_Client
+      - key: Cors__AllowedOriginsCsv
+        value: https://cemis-web.vercel.app,http://localhost:5173
+      - key: Auth__AllowLegacyDemoPassword
+        value: "false"
+      - key: Swagger__Enabled
+        value: "false"
+      - key: Database__RunStartupSeeder
+        value: "false"
+      - key: Storage__UploadsRoot
+        value: /app/uploads

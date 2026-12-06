@@ -1,0 +1,26 @@
+# Build & IDE artifacts
+**/bin/
+**/obj/
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.log
+
+# Git & local secrets (không đưa bí mật vào Docker image)
+.git/
+.gitignore
+.gitattributes
+.env
+.env.*
+!.env.example
+**/appsettings.Local.json
+**/appsettings.Production.json
+
+# Runtime uploads & database dumps (không đóng gói dữ liệu nhạy cảm/tệp tải lên vào image)
+CEMIS/uploads/proofs/*
+!CEMIS/uploads/proofs/.gitkeep
+*.dump
+*.sql
+*.bak
